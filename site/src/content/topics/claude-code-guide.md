@@ -3,7 +3,7 @@ title: "The Complete Guide to Claude Code: Workflows, Tips, and the Stuff the Do
 description: "Everything we've learned about Claude Code across 20 episodes — context management, CLAUDE.md, plan mode, multi-agent workflows, and the pitfalls nobody warns you about."
 slug: "claude-code-guide"
 keywords: "Claude Code best practices, Claude Code tips, Claude.md guide, Claude Code workflow, Claude Code context management, Claude Code plan mode, Claude Code agent techniques, know your unknowns, quiz me before I merge, blind spot pass, tweakable plan, AI technique nudge, Claude Code hooks"
-lastUpdated: "2026-10-01"
+lastUpdated: "2026-11-13"
 ogImage: "/og/claude-code-guide"
 ---
 
@@ -160,6 +160,10 @@ These are the patterns we've converged on after 20 episodes of daily Claude Code
 **Use [code garbage collection](/glossary/code-garbage-collection/).** Periodically point Claude Code at your codebase and ask it to identify dead code, unused dependencies, and stale configurations. AI is good at finding the cruft that AI-assisted development creates.
 
 **Don't fight the permissions model.** The dual-track permission system exists for good reasons. If you find yourself wanting to bypass it, you're probably about to do something you should think about more carefully.
+
+**Gitignore `.claude/settings.local.json`, and read the command before you click "don't ask again."** That approval saves the command word for word, secrets included, and Claude Code doesn't add the file to your project's `.gitignore`. [Apiiro found](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again) real secrets in 1,122 of 104,185 public copies ([Episode 47](/episodes/47-claude-fable-5-2-review-ai-accelerating-ai-research-how-agent-memory-works/)).
+
+**Keep memory small and strategic.** Claude Code's auto memory loads only the first 200 lines or 25 KB of `MEMORY.md`, and [Anthropic's own experiment](https://www.anthropic.com/research/components-of-agent-memory) shows why more isn't better: playing Pokémon Red, Sonnet 3.7 wrote 413 memory files and earned one badge, and Fable 5 wrote nine and earned four. The nine held strategy and tested rules, not facts it could re-read from the screen. The same test works for a repo: keep what the agent can't rediscover by reading the code ([Episode 47](/episodes/47-claude-fable-5-2-review-ai-accelerating-ai-research-how-agent-memory-works/)).
 
 ## Know Your Unknowns: Agent Techniques Worth Stealing
 

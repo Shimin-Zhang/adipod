@@ -2,10 +2,10 @@
 title: "CLAUDE.md Best Practices: 7 Things to Put In and 3 to Leave Out"
 description: "CLAUDE.md is a finite instruction budget of ~150-200 slots, not a knowledge dump. Here is what to include, what to leave out, and how to prevent prompt debt."
 date: "2026-04-11"
-lastUpdated: "2026-10-01"
+lastUpdated: "2026-11-13"
 slug: "claude-md-best-practices"
 keywords: "Claude.md best practices, Claude.md guide, Claude Code configuration"
-episodes: ["4", "10", "17", "41"]
+episodes: ["4", "10", "17", "41", "47"]
 ---
 
 CLAUDE.md best practices come down to one principle: treat the file as a finite instruction budget, not a knowledge base. Frontier models can reliably follow roughly 150 to 200 discrete instructions before performance degrades. That's your budget, and most teams blow through it by week two.
@@ -23,6 +23,8 @@ Before the framework, you need a mental model of what happens when Claude Code b
 The first thing Claude reads isn't your CLAUDE.md. It's the system prompt from Anthropic, a set of 35-plus instructions governing safety, tool usage, and base behavior. Then comes your CLAUDE.md. Then comes the user's actual request. By the time your "please always use TypeScript strict mode" instruction reaches the model, it's competing with potentially hundreds of prior directives for attention.
 
 Dan described working in a monorepo where a colleague had written a CLAUDE.md that was [40,000 lines long](/episodes/4-open-ai-code-red-tpu-vs-gpu-and-more-autonomous-coding-agents/). It covered every tool in the monorepo setup. The result was predictable: Claude ignored it frequently, because the instruction set had exceeded the model's effective logical window. Not the context window; models can hold far more tokens than they can reliably act on. The distinction matters.
+
+Anthropic has since put numbers on this. On [Episode 47](/episodes/47-claude-fable-5-2-review-ai-accelerating-ai-research-how-agent-memory-works/) Rahul walked through ["The components of agent memory"](https://www.anthropic.com/research/components-of-agent-memory), which notes that longer instruction files reduce adherence and that Claude Code's auto memory loads only the first 200 lines or 25 KB of `MEMORY.md`. Its Pokémon Red comparison is the 40,000-line CLAUDE.md in miniature: about 10,000 steps in, Sonnet 3.7 had written 413 memory files across 225 folders and had one badge, and Fable 5 had nine files and four badges. The stronger model wrote down strategy and tested rules, and skipped anything it could read off the screen.
 
 Think of it this way. Your CLAUDE.md isn't the first page of a manual the agent reads cover to cover. It's more like the second page of a briefing that already has a first page you didn't write and can't edit. The instructions on that second page can even contradict the first, which (as we discussed on the show) would explain [why Claude sometimes ignores CLAUDE.md directives entirely](/episodes/4-open-ai-code-red-tpu-vs-gpu-and-more-autonomous-coding-agents/).
 
