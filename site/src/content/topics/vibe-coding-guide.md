@@ -3,7 +3,7 @@ title: "Vibe Coding: What Works, What Doesn't, and When to Stop"
 description: "A practitioner's guide to vibe coding — the psychology of dark flow, the economics of cognitive debt, and the frameworks that separate productive AI-assisted coding from expensive gambling."
 slug: "vibe-coding-guide"
 keywords: "vibe coding guide, vibe coding pros cons, dark flow coding, cognitive debt AI, vibe coding risks, AI coding best practices, control the ideas not the code, Antirez, should I read AI generated code, AI PR review survey, vertical slices, steel threads, software factory, brain sandwich, same-model code review, vibe coding hardware projects"
-lastUpdated: "2026-10-11"
+lastUpdated: "2026-11-19"
 ogImage: "/og/vibe-coding-guide"
 ---
 
@@ -180,6 +180,12 @@ The simplest rule on this list came from [Episode 42](/episodes/42-ai-safetys-co
 ### Vertical Slices (Steel Threads)
 
 The newest named mitigation comes from Dex of HumanLayer's ["Why Software Factories Fail"](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md), covered in [Episode 36](/episodes/36-pacing-the-frontier-anthropic-models-go-rogue-why-software-factories-fail-math-in-the-age-of-ai/). His opening posit: "the lights-off factory does not work" — eventually you dig into the codebase you stopped reading three months ago, site down, users angry; he rewrote his own system from scratch after the third such episode. The fix has two parts. Program design: go one level below system architecture — interface pseudocode and call-stack diffs — so consistency is specified before the loop runs. And [vertical slices](/glossary/steel-threads/): agents default to painting horizontal layers like a 3D printer (migration, then domain logic, then API, then frontend), while humans work in steel threads — one thin end-to-end path, then the next. Constraining the agent to a single slice restores steering leverage: your correction lands after one thread, not after the whole floor is laid. Bonus, per the same episode: these artifacts double as the comprehension layer — the thing you actually read now that almost nobody reads the PRs.
+
+### Show It, Don't Describe It
+
+A smaller lesson, from [Episode 48](/episodes/48-how-ai-changed-building-software-perplexitys-decider-model-tokenizer-free-llms/)'s Vibe and Tell. Rahul has been vibe coding a Bad North-style tactics game set in the WWII Pacific, and the art kept coming out as a checkerboard of blocky shapes with flat lighting. He described the style he wanted over and over, and the model kept missing it. What fixed it was handing Gemini 4 Hydrogen about an hour of gameplay video. The look arrived, down to the smoke and firing animations, and the balance improved along with it. His verdict on all the prompting that came before: "All that was useless and giving it the video did the trick."
+
+The rule carries past games. When you have a reference, give the model the reference: a screenshot of the UI you like, the repo whose architecture you want to follow, the API doc itself and not your memory of it. Descriptions are lossy, and the model fills the gaps with the average of everything it has seen.
 
 ## The Evolution of the Term
 

@@ -2,10 +2,10 @@
 title: "Build As If Tokens Were 1000x Cheaper: What the Plunging Price of AI Means for Developers"
 description: "Epoch AI finds the cost of a fixed level of AI performance falling about 13x a year, faster than compute, batteries, or electricity ever fell. Here's what three years of that curve, and a year of podcast arguments about it, suggest you should build, learn, and stop worrying about."
 date: "2026-10-02"
-lastUpdated: "2026-10-11"
+lastUpdated: "2026-11-19"
 slug: "plunging-price-of-ai-tokens"
 keywords: "AI inference cost falling, cost of AI tokens 2026, LLM price trend, price of intelligence, Epoch AI plunging price of thought, AI cost per task, cheap LLM tokens, Jevons paradox AI, good enough AI models, theory of constraints AI, verifiable vs unverifiable work, taste and judgment developers, AI token budget, inference subsidy, GLM 5.3 Flash price, Fable 5 usage share, build for future models, developer career AI cost, Gemini 4 Argon pricing, AI price war"
-episodes: ["5", "13", "14", "15", "24", "26", "27", "28", "29", "30", "33", "38", "39", "41", "42"]
+episodes: ["5", "13", "14", "15", "24", "26", "27", "28", "29", "30", "33", "38", "39", "41", "42", "48"]
 ---
 
 Whatever you're building with AI right now, you're probably pricing it wrong. The tokens will cost about a tenth as much next year, and a hundredth the year after.
@@ -43,6 +43,8 @@ In [Episode 24](/episodes/24-openais-goblin-problem-10-lessons-when-code-is-chea
 When the price of "pretty good" collapses, the market discovers it didn't need "best" for most jobs. My go-to analogy is Xiaomi. Its first phones were "this thing sucks" cheap, then they were good-enough cheap, and now Xiaomi is one of the largest smartphone makers in the world.
 
 The AI version showed up in [Episode 38](/episodes/38-ai-homework-atrophy-github-commits-double-nick-muy-sit-down-ai-sandbagging/), when the [Financial Times reported](https://archive.ph/iaSsq) that Fable 5 was only about 11% of Anthropic's usage two months after launch. Dan's summary: "You don't even necessarily need Opus for most of your stuff. You just need it for like ten percent and a good router." A week later, in [Episode 39](/episodes/39-metas-ai-backfires-glm-5-3-flash-openais-jalapeno-chip-the-end-of-programming/), ZAI shipped [GLM 5.3 Flash](https://z.ai/blog/glm-5.3-flash) at $0.075 per million input tokens, against Sonnet 5's $2. It's not frontier intelligence, but it's good-enough intelligence at basement prices.
+
+The enterprise version arrived in [Episode 48](/episodes/48-how-ai-changed-building-software-perplexitys-decider-model-tokenizer-free-llms/). [The Register reports](https://www.theregister.com/ai-and-ml/2026/11/03/british-fintech-revolut-slashes-ai-coding-costs-10x-by-cutting-out-claude-and-going-self-hosted/5307345) that Revolut cut its AI coding inference costs about 90% in under a year by making self-hosted GLM-5.3 the default for roughly 2,000 engineers: 56 Nvidia B200 GPUs, at a blended cost of about $0.30 per million tokens. Before the switch, some engineers were spending $1,000 to $10,000 a month with little to show for it. Claude Code and Codex are still there as exceptions, and I think that's the interesting part. Good enough took the default slot, and the frontier model became the thing you need a reason for. Rahul did the math on air: roughly $250,000 to $580,000 a month to rent that hardware in the cloud, or $2 million to $3.6 million to buy it. That's not a move for a ten-person startup, but it's well within reach of a company with 2,000 engineers.
 
 Rahul's framing from [Episode 33](/episodes/33-gpt-5-6-sol-meta-s-video-game-gulags-know-your-unknowns-the-permanent-underclass/) is the one I keep coming back to: "If you compare everything we have today to what was the frontier last year, it's a commodity today. And that's just going to keep happening." Or, as the line he was quoting put it, you don't need a Nobel laureate to generate a slide deck for you.
 
