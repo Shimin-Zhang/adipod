@@ -2,7 +2,7 @@
 term: "Verification Debt"
 definition: "The accumulated cost of shipping AI-generated code without adequate human review, where unverified assumptions compound over time and become harder to unwind than traditional tech debt."
 slug: "verification-debt"
-episodes: ["6", "43", "49"]
+episodes: ["6", "43"]
 aliases: ["verification gap"]
 ---
 
@@ -17,8 +17,6 @@ Traditional tech debt accrues when developers make conscious trade-offs: ship no
 The danger is that verification debt is invisible until it is not. Unverified AI output can be syntactically clean, well-structured, and completely wrong in ways that only surface in production. By then, the developer who approved it has no mental model of what the code does, making debugging dramatically harder. Anthropic's own research on [how AI assistance impacts coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills) suggests that heavy AI reliance can atrophy the very skills needed to catch these failures. Organizations are starting to respond: [Amazon now requires senior engineers to sign off on AI-assisted changes](https://arstechnica.com/ai/2026/03/after-outages-amazon-to-make-senior-engineers-sign-off-on-ai-assisted-changes/) -- an explicit acknowledgment that the verification gap had grown too wide.
 
 [Episode 43](/episodes/43-openai-fires-its-safety-researchers-agentic-primitives-more-code-not-more-software/) showed what paying the debt down costs. In Fiona Chen and James Stratton's [Jellyfish data from 718 firms](https://fion.ac/jellyfish.pdf), coding agents raised pull requests 23% and review time 49%, while issues resolved per worker barely moved. Verification is now the expensive step in shipping, which is exactly the pressure that tempts a team to skim.
-
-[Episode 49](/episodes/49-the-riemann-hypothesis-proof-inkling-2-mini-an-ai-agent-that-sued-meta/) supplied the limiting case, from mathematics. Levent Alpöge, working with Claude, released a proof of the Riemann hypothesis as [17 million lines of Lean](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), and the Lean FRO and the Mathlib Initiative certified it within a day. It is verified in the strictest sense available, and no human has read it. Alpöge's own note says he is presenting the argument "before having mastered a massive neighbourhood around its mathematics." The same day a 940-page human-written draft appeared, and readers found problems in it within hours. Dan's question was the code reviewer's: "Which pull request would you rather read?" Machine checking can settle whether the thing is correct. Whether anyone understands it is [cognitive debt](/glossary/cognitive-debt), and a proof checker doesn't pay that down.
 
 ## Example
 
