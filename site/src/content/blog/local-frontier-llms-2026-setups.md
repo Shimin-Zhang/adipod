@@ -2,10 +2,10 @@
 title: "Local Frontier-Class LLMs in 2026: Three Setups That Actually Work"
 description: "Local LLMs in 2026 are no longer underpowered toys — they're Sonnet-4.5-class agents running on $2K consumer hardware. A practitioner's guide to three working setups and the open-weight 3-6-months-behind-frontier argument that makes them worth running."
 date: "2026-05-23"
-lastUpdated: "2026-07-10"
+lastUpdated: "2026-11-30"
 slug: "local-frontier-llms-2026-setups"
-keywords: "local LLM 2026, Ryzen AI Max 395 LLM, DeepSeek V4 Flash local, Qwen 3.6 35B Pi Agent, llama.cpp Antires, run frontier LLM at home, open weight catches frontier, on-prem AI coding, Grace Hopper desktop, local agent driver, Pi Agent local model, GLM 5.2 open weight, AMD Ryzen AI Halo Developer Desktop, Ryzen AI Developer Center"
-episodes: ["22", "23", "26", "27", "30", "32", "33"]
+keywords: "local LLM 2026, Ryzen AI Max 395 LLM, DeepSeek V4 Flash local, Qwen 3.6 35B Pi Agent, llama.cpp Antires, run frontier LLM at home, open weight catches frontier, on-prem AI coding, Grace Hopper desktop, local agent driver, Pi Agent local model, GLM 5.2 open weight, AMD Ryzen AI Halo Developer Desktop, Ryzen AI Developer Center, Inkling 2 Mini, Thinking Machines Inkling 2 Mini, Qwen3.8-27B, looped transformer local, 4-bit trained model, Inkling 2 Mini vs Qwen 3.8"
+episodes: ["22", "23", "26", "27", "30", "32", "33", "49"]
 ---
 
 If the words "local LLM" still call to mind a 7B-parameter chatbot that hallucinates the capital of France, your mental model is twelve months out of date. In mid-2026, "local" means Sonnet-4.5-class output running on a $2,000 box on your desk. The gap between frontier-API quality and local-frontier-class quality is somewhere between three and six months — Nathan Lubchenco's load-bearing claim on [Episode 23](/episodes/23-why-models-over-edit-your-code-meta-keystroke-surveillance-interviewing-engineers-in-the-ai-age/), and the data has kept supporting it.
@@ -73,6 +73,16 @@ The aspirational tier. Dr. David Noel Ng — head of AI at Yoummday, author of t
 **Why it matters here.** Grace Hopper is research-grade Nvidia silicon — H100-class GPU paired with a Grace CPU and a large pool of unified memory. Not the kind of thing that historically showed up in personal hands. The fact that David has one in his basement is the data point. He runs his layer-duplication and beam-search experiments on it. He runs much larger open-weight models than the Ryzen setup can handle. He runs his [PCA Explorer](https://dnhkng.github.io/) visualizations interactively while iterating on hypotheses about LLM interpretability.
 
 **What you should take from this.** Don't try to find a Grace Hopper for €7,500 in a Bavarian pig forest. The actionable read is the upper bound: research-grade individual setups are now possible, which means the cost curve from "what a hobbyist can run" to "what a frontier-lab researcher can run" has compressed dramatically. The middle of that compression — Setup 2 — is where most working developers will land.
+
+## Update, November 2026: Inkling 2 Mini
+
+The setups above are a snapshot from mid-2026. By [Episode 49](/episodes/49-the-riemann-hypothesis-proof-inkling-2-mini-an-ai-agent-that-sued-meta/) Shimin's go-to local model was Qwen3.8-27B, a dense model with native vision and thinking. That week he reviewed the first serious challenger at that size: [Thinking Machines' Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/). It has open weights under Apache 2.0, is about 20GB, and by the lab's account runs on a Mac with 32GB of RAM.
+
+The architecture is the interesting part. It is a mixture-of-experts model with 26.4B total parameters and 3.4B active per token, routing each token to 8 of 128 experts per layer. It is also a looped transformer. Of its 24 layers, the middle twelve run three times before the output, which is the [GPT-6 Astra](/episodes/41-meta-muses-0-day-dhhs-rails-world-keynote-gpt-6-astra-the-llmentalist-effect/) idea at a size you can run at home. And it was trained with a native 4-bit forward pass and ships in that precision, so the usual quality loss from quantizing a model to fit your hardware doesn't apply. (Training that way needs Blackwell-class GPUs. Running it doesn't.)
+
+On the numbers, both models score 20 on the Artificial Analysis Intelligence Index, the top of the small open-weight range. On Shimin's machine Qwen3.8-27B ran at 32 tokens per second and Inkling 2 Mini at 79. The catch is that Inkling 2 Mini is wordier. Artificial Analysis measured it generating 161M tokens across the index to Qwen's 128M, so the speedup per task is smaller than the speedup per token. It still finished index tasks in about half the time, 13.5 minutes against 28.4. The lab's own write-up says it trails Qwen3.8-27B on multi-turn chat and on instructions with many constraints.
+
+Shimin's own test was in Blender: 20 film scenes rendered as dioramas by untuned Qwen, a Qwen fine-tuned for the task, and untuned Inkling 2 Mini. Both base models failed to render some scenes, often by calling outdated Blender APIs, at about the same rate. His verdict is that it's roughly on par with Qwen3.8-27B at twice the speed. It is also the one to pick if you want to experiment with looped transformers at home: [Goodfire](https://www.goodfire.com/research/interpreting-inkling-2-mini) published an interpretability study of it on release day, and Thinking Machines is working with NDIF to open it up to interpretability researchers.
 
 ## What To Actually Buy
 
