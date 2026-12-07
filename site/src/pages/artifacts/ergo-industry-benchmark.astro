@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Content as Reply1 } from '../../artifacts/ergo-industry-benchmark/reply-1.md';
+import { Content as Reply2 } from '../../artifacts/ergo-industry-benchmark/reply-2.md';
+import { Content as Reply3 } from '../../artifacts/ergo-industry-benchmark/reply-3.md';
+
+// Prompts are verbatim, as typed. Replies are Ergo's output, unedited.
+const rounds = [
+  {
+    id: 'prompt-1',
+    label: 'Prompt 1',
+    prompt:
+      "given everything you know about LLMs, AI, agent harnesses and agents, what are changes that should occur in our world that hasn't happened yet? think things through step by step and industry by industry",
+    seconds: 34,
+    words: '1,700',
+    Reply: Reply1,
+  },
+  {
+    id: 'prompt-2',
+    label: 'Prompt 2',
+    prompt: 'what are 2nd and 3rd order effects of this technology?',
+    seconds: 25,
+    words: '1,500',
+    Reply: Reply2,
+  },
+  {
+    id: 'prompt-3',
+    label: 'Prompt 3',
+    prompt: 'lets think through 4th order and up effects step by step',
+    seconds: 31,
+    words: '2,450',
+    Reply: Reply3,
+  },
+];
+---
+
+<BaseLayout
+  title="AI Industry Benchmark: Amazon Ergo"
+  description="Amazon Ergo's unedited answers to our three-prompt AI industry benchmark: what AI should have changed by now, then the second, third, fourth and higher order effects."
+>
+  <section class="bench">
+    <p class="crumb"><a href="/artifacts/">Artifacts</a></p>
+    <h1>AI Industry Benchmark: Amazon Ergo</h1>
+    <p class="lede">Three prompts, one conversation, and everything Ergo said back. None of it is edited.</p>
+
+    <p>Amazon released Ergo, its first open-weight model, on December 1, 2026. A week later we put it through our AI industry benchmark. The prompts are below exactly as typed, typos included.</p>
+    <p>It answered all three in 90 seconds and wrote about 5,600 words. It covers 15 industries without naming a single company, date or statistic, which is one way to never be wrong.</p>
+
+    <h2>How we ran it</h2>
+    <ul class="method">
+      <li><strong>Model:</strong> Amazon Ergo 1.0 (<code>amazon/ergo-1.0</code>)</li>
+      <li><strong>Date:</strong> December 7, 2026</li>
+      <li><strong>Harness:</strong> Claude Code in headless mode, through OpenRouter</li>
+      <li><strong>Provider:</strong> pinned to Amazon Bedrock</li>
+      <li><strong>Thinking:</strong> effort set to max. About 72% of the output tokens were thinking, which is not shown here.</li>
+      <li><strong>Session:</strong> one conversation, three prompts in order, one attempt each. Ergo used no tools.</li>
+    </ul>
+
+    <nav class="jump" aria-label="Prompts">
+      {rounds.map((r) => <a href={`#${r.id}`}>{r.label}</a>)}
+    </nav>
+
+    {
+      rounds.map(({ Reply, ...r }) => (
+        <section class="round" id={r.id}>
+          <h2>{r.label}</h2>
+          <blockquote class="prompt">{r.prompt}</blockquote>
+          <p class="meta">
+            Ergo's reply · {r.seconds} seconds · about {r.words} words
+          </p>
+          <div class="reply">
+            <Reply />
+          </div>
+        </section>
+      ))
+    }
+
+    <p class="crumb"><a href="/artifacts/">Back to Artifacts</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .bench {
+    padding: 2rem 0;
+    max-width: 760px;
+  }
+  .crumb {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .bench h1 {
+    margin-top: 0.75rem;
+  }
+  .lede {
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+  }
+  .method {
+    color: var(--color-text-secondary);
+  }
+  .method li {
+    margin-bottom: 0.25rem;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+  }
+  .jump a {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .jump a:hover {
+    border-color: var(--color-accent);
+  }
+  .round {
+    margin-top: 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .prompt {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    border-left-color: var(--color-accent);
+  }
+  .meta {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin: 0 0 0.75rem;
+  }
+  .reply {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem 1rem;
+    overflow-wrap: break-word;
+  }
+  .reply :global(h2) {
+    font-size: 1.25rem;
+  }
+  .reply :global(h3) {
+    font-size: 1.05rem;
+  }
+  .reply :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    margin: 1.75rem 0;
+  }
+  @media (max-width: 640px) {
+    .reply {
+      padding: 0.25rem 1rem 0.75rem;
+    }
+  }
+</style>
