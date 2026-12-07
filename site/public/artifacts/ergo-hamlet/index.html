@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamlet — To Be or Not to Be | An Animated Soliloquy</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <p class="eyebrow">William Shakespeare · Hamlet · Act III, Scene I</p>
+  <h1>To be, or not to be</h1>
+  <p class="sub">An animated performance in light, shadow &amp; voice</p>
+</header>
+
+<main>
+  <section class="stage-card">
+    <div class="stage" id="stage">
+      <svg id="scene" viewBox="0 0 900 1000" role="img" aria-labelledby="svgTitle svgDesc" preserveAspectRatio="xMidYMid slice">
+        <title id="svgTitle">Hamlet performs the To be or not to be soliloquy</title>
+        <desc id="svgDesc">A moonlit, expressive Prince Hamlet speaks the full soliloquy. His brows, eyes, mouth and posture shift with each thought, while the light around him changes from cold blue melancholy to anger, dread, and finally tenderness as Ophelia appears.</desc>
+        <defs>
+          <path id="faceShape" d="M450 208 C360 208 306 274 302 358 C298 424 308 474 324 520 C344 578 390 632 450 650 C510 632 556 578 576 520 C592 474 602 424 598 358 C594 274 540 208 450 208 Z"/>
+          <clipPath id="faceClip"><use href="#faceShape"/></clipPath>
+          <clipPath id="eyeLClip"><path d="M342 402 Q376 374 410 402 Q376 428 342 402 Z"/></clipPath>
+          <clipPath id="eyeRClip"><path d="M490 402 Q524 374 558 402 Q524 428 490 402 Z"/></clipPath>
+
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#070b18"/><stop offset=".55" stop-color="#10182c"/><stop offset="1" stop-color="#04060b"/>
+          </linearGradient>
+          <radialGradient id="moonGlow">
+            <stop offset="0" stop-color="#cfe0ff" stop-opacity=".5"/><stop offset=".4" stop-color="#9db8e8" stop-opacity=".16"/><stop offset="1" stop-color="#9db8e8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="moonCore" cx=".4" cy=".35">
+            <stop offset="0" stop-color="#f4f1de"/><stop offset=".8" stop-color="#cfd8e6"/><stop offset="1" stop-color="#9fb0c8"/>
+          </radialGradient>
+          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a0e18"/><stop offset="1" stop-color="#020307"/>
+          </linearGradient>
+          <linearGradient id="skin" x1="0" y1="0" x2="1" y2=".55">
+            <stop offset="0" stop-color="#cdb3a2"/><stop offset=".45" stop-color="#b79888"/><stop offset="1" stop-color="#775c58"/>
+          </linearGradient>
+          <linearGradient id="noseG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b79888"/><stop offset=".55" stop-color="#c8a896"/><stop offset="1" stop-color="#8a6a62"/>
+          </linearGradient>
+          <linearGradient id="lipG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8a5753"/><stop offset="1" stop-color="#5a3234"/>
+          </linearGradient>
+          <linearGradient id="doublet" x1="0" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#1b1e28"/><stop offset=".5" stop-color="#0c0e15"/><stop offset="1" stop-color="#04050a"/>
+          </linearGradient>
+          <linearGradient id="sleeveG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#10121a"/><stop offset="1" stop-color="#020307"/>
+          </linearGradient>
+          <radialGradient id="eyeWhite"><stop offset="0" stop-color="#f0ebdd"/><stop offset="1" stop-color="#b3aa97"/></radialGradient>
+          <radialGradient id="irisG" cx=".4" cy=".35"><stop offset="0" stop-color="#a7bcc7"/><stop offset=".65" stop-color="#62798a"/><stop offset="1" stop-color="#202c35"/></radialGradient>
+          <radialGradient id="faceLight" cx=".3" cy=".2" r=".9">
+            <stop id="flStop1" offset="0" stop-color="#d7e4ff" stop-opacity=".5"/>
+            <stop id="flStop2" offset=".55" stop-color="#7f93b8" stop-opacity=".1"/>
+            <stop offset="1" stop-color="#000000" stop-opacity=".38"/>
+          </radialGradient>
+          <radialGradient id="vignette" cx=".5" cy=".44" r=".72">
+            <stop offset=".52" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".82"/>
+          </radialGradient>
+          <filter id="fogBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
+          <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+        </defs>
+
+        <g id="camera">
+          <!-- WORLD -->
+          <rect width="900" height="1000" fill="url(#sky)"/>
+          <g id="stars" fill="#dfe8ff">
+            <circle cx="90" cy="120" r="1.4" class="star" style="--d:3.1s"/><circle cx="180" cy="70" r="1" class="star" style="--d:4.4s"/>
+            <circle cx="265" cy="150" r="1.2" class="star" style="--d:2.6s"/><circle cx="360" cy="80" r="1" class="star" style="--d:5s"/>
+            <circle cx="520" cy="60" r="1.3" class="star" style="--d:3.7s"/><circle cx="610" cy="130" r="1" class="star" style="--d:2.9s"/>
+            <circle cx="790" cy="80" r="1.2" class="star" style="--d:4.1s"/><circle cx="845" cy="190" r="1" class="star" style="--d:3.4s"/>
+            <circle cx="70" cy="260" r="1" class="star" style="--d:4.8s"/><circle cx="720" cy="250" r="1.1" class="star" style="--d:2.4s"/>
+          </g>
+          <circle cx="692" cy="182" r="190" fill="url(#moonGlow)"/>
+          <circle cx="692" cy="182" r="60" fill="url(#moonCore)"/>
+          <circle cx="674" cy="166" r="10" fill="#8fa0b8" opacity=".25"/><circle cx="710" cy="200" r="14" fill="#8fa0b8" opacity=".18"/>
+          <g class="cloudbank"><ellipse cx="700" cy="170" rx="150" ry="20" fill="#0a0f1e" opacity=".55" filter="url(#soft)"/></g>
+
+          <!-- Elsinore -->
+          <g fill="#04060b">
+            <path d="M0 640 L0 470 L26 470 L26 440 L48 440 L48 470 L74 470 L74 440 L96 440 L96 470 L122 470 L122 560 L150 560 L150 380 L172 380 L172 350 L196 350 L196 380 L220 380 L220 350 L244 350 L244 380 L266 380 L266 560 L300 560 L300 640 Z"/>
+            <rect x="150" y="330" width="116" height="8" fill="#04060b"/>
+            <path d="M208 330 L208 268 L216 268 L216 330 Z"/>
+            <path d="M216 268 L252 282 L216 296 Z" fill="#1a2233"/>
+          </g>
+          <rect x="188" y="430" width="12" height="26" rx="6" fill="#d8a75a" opacity=".8"/>
+          <rect x="222" y="430" width="12" height="26" rx="6" fill="#d8a75a" opacity=".55"/>
+          <circle cx="194" cy="443" r="34" fill="#d8a75a" opacity=".12" filter="url(#soft)"/>
+
+          <rect y="858" width="900" height="142" fill="url(#floorG)"/>
+          <g stroke="#141a28" stroke-width="2" opacity=".6">
+            <path d="M0 906 H900 M0 962 H900 M240 858 L200 1000 M660 858 L720 1000 M450 858 L450 1000"/>
+          </g>
+          <ellipse cx="692" cy="930" rx="200" ry="26" fill="#9db8e8" opacity=".05" filter="url(#soft)"/>
+
+          <g class="fog fog-a" filter="url(#fogBlur)" fill="#93a7c4" opacity=".1">
+            <ellipse cx="120" cy="780" rx="240" ry="42"/><ellipse cx="560" cy="830" rx="300" ry="50"/><ellipse cx="880" cy="760" rx="200" ry="36"/>
+          </g>
+
+          <!-- Ophelia, waiting at the edge of the light -->
+          <g id="ophelia" opacity="0">
+            <circle cx="796" cy="706" r="86" fill="#e8b26a" opacity=".12" filter="url(#soft)"/>
+            <path d="M796 716 C778 716 770 736 772 760 L748 900 L844 900 L820 760 C822 736 814 716 796 716 Z" fill="#07090f"/>
+            <circle cx="796" cy="700" r="20" fill="#07090f"/>
+            <path d="M776 696 Q796 672 816 696 L812 686 Q796 660 780 686 Z" fill="#07090f"/>
+            <circle cx="836" cy="792" r="7" fill="#f0c178"/><circle cx="836" cy="792" r="26" fill="#f0c178" opacity=".25" filter="url(#soft)"/>
+          </g>
+
+          <!-- HAMLET -->
+          <g id="character">
+            <g id="body">
+              <path d="M150 1000 L170 884 Q178 812 300 776 L404 746 Q450 778 496 746 L600 776 Q722 812 730 884 L750 1000 Z" fill="url(#doublet)"/>
+              <path d="M170 884 Q168 796 302 772 L362 758 Q250 830 244 1000 L150 1000 Z" fill="#070910"/>
+              <path d="M176 876 Q190 806 306 782" stroke="#2c3346" stroke-width="5" fill="none" opacity=".6"/>
+              <g stroke="#232838" stroke-width="4" opacity=".55" fill="none">
+                <path d="M340 800 Q320 880 330 1000"/><path d="M560 800 Q580 880 570 1000"/><path d="M450 850 L450 1000"/>
+              </g>
+              <path d="M408 606 L406 694 Q450 742 494 694 L492 606 Z" fill="url(#skin)"/>
+              <path d="M408 620 L406 694 Q450 742 494 694 L492 620 Q450 668 408 620 Z" fill="#5e4240" opacity=".55"/>
+              <!-- shirt & collar -->
+              <path d="M400 742 L450 818 L500 742 Q450 786 400 742 Z" fill="#c7c0ae"/>
+              <path d="M400 742 L362 768 L420 792 L450 760 Z" fill="#d8d2c2"/><path d="M500 742 L538 768 L480 792 L450 760 Z" fill="#b7b0a0"/>
+              <path d="M450 778 L450 836" stroke="#6f6858" stroke-width="3"/>
+              <path d="M352 792 Q450 878 548 792" stroke="#8f8368" stroke-width="5" fill="none" opacity=".8"/>
+              <circle cx="450" cy="858" r="10" fill="#8f8368"/><circle cx="450" cy="858" r="4" fill="#c9bd93"/>
+
+              <g id="head">
+                <path d="M288 360 C262 214 348 142 450 144 C556 142 640 216 612 362 C626 430 614 506 586 548 L314 548 C286 506 274 430 288 360 Z" fill="#120d0c"/>
+                <path d="M312 268 C330 210 390 176 450 176" stroke="#33241f" stroke-width="9" fill="none" opacity=".6" stroke-linecap="round"/>
+                <path d="M298 386 Q276 392 282 432 Q290 458 312 448 L318 392 Z" fill="url(#skin)"/>
+                <path d="M602 386 Q624 392 618 432 Q610 458 588 448 L582 392 Z" fill="url(#skin)"/>
+                <use href="#faceShape" fill="url(#skin)"/>
+                <g clip-path="url(#faceClip)">
+                  <ellipse cx="350" cy="486" rx="34" ry="48" fill="#6b4240" opacity=".16" filter="url(#soft)"/>
+                  <ellipse cx="560" cy="440" rx="52" ry="120" fill="#3c2730" opacity=".28" filter="url(#soft)"/>
+                  <use href="#faceShape" fill="url(#faceLight)"/>
+                </g>
+                <path d="M338 300 Q450 268 562 300" stroke="#6f5048" stroke-width="3" fill="none" opacity="0" id="worry1"/>
+                <path d="M360 326 Q450 302 540 326" stroke="#6f5048" stroke-width="2.5" fill="none" opacity="0" id="worry2"/>
+                <path d="M418 490 Q404 522 398 552 M482 490 Q496 522 502 552" stroke="#6a4540" stroke-width="2.5" fill="none" opacity=".35"/>
+                <!-- nose -->
+                <path d="M450 362 C447 410 437 452 431 472 C428 483 434 492 445 495 L459 495 C468 491 470 483 465 476 C460 481 454 482 449 479 C454 454 457 411 459 366 Z" fill="url(#noseG)"/>
+                <path d="M432 483 Q439 475 445 484 M455 484 Q462 476 467 483" stroke="#573936" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M450 372 C448 414 444 448 442 462" stroke="#efd3bd" stroke-width="5" stroke-linecap="round" fill="none" opacity=".3"/>
+                <!-- brows -->
+                <g fill="none" stroke="#281a16" stroke-linecap="round">
+                  <path id="browL" d="M338 356 Q376 332 414 354" stroke-width="12"/>
+                  <path id="browR" d="M486 354 Q524 332 562 356" stroke-width="12"/>
+                </g>
+                <!-- eyes -->
+                <g id="eyeL">
+                  <g clip-path="url(#eyeLClip)"><g id="eyeLInner">
+                    <path d="M342 402 Q376 374 410 402 Q376 428 342 402 Z" fill="url(#eyeWhite)"/>
+                    <g id="irisL"><circle cx="376" cy="402" r="15.5" fill="url(#irisG)"/><circle cx="376" cy="402" r="6.5" fill="#0a0d10"/><circle cx="371" cy="396" r="3.4" fill="#fff" opacity=".9"/></g>
+                  </g></g>
+                  <path id="lidLTop" d="M342 402 Q376 374 410 402" stroke="#4a302c" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  <path id="lidLLow" d="M342 402 Q376 428 410 402" stroke="#7a4c46" stroke-width="4" fill="none"/>
+                </g>
+                <g id="eyeR">
+                  <g clip-path="url(#eyeRClip)"><g id="eyeRInner">
+                    <path d="M490 402 Q524 374 558 402 Q524 428 490 402 Z" fill="url(#eyeWhite)"/>
+                    <g id="irisR"><circle cx="524" cy="402" r="15.5" fill="url(#irisG)"/><circle cx="524" cy="402" r="6.5" fill="#0a0d10"/><circle cx="519" cy="396" r="3.4" fill="#fff" opacity=".9"/></g>
+                  </g></g>
+                  <path id="lidRTop" d="M490 402 Q524 374 558 402" stroke="#4a302c" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  <path id="lidRLow" d="M490 402 Q524 428 558 402" stroke="#7a4c46" stroke-width="4" fill="none"/>
+                </g>
+                <g id="tear" opacity="0"><path d="M356 436 C350 452 352 462 360 462 C368 462 368 452 360 440 Z" fill="#cfe6f5" opacity=".8"/></g>
+                <path id="wetL" d="M344 410 Q376 436 408 410" stroke="#cfe6f5" stroke-width="3" fill="none" opacity="0"/>
+                <!-- mouth / visemes -->
+                <g id="mouth">
+                  <g class="viseme" id="v-frown"><path d="M400 556 Q425 536 450 542 Q475 536 500 556 Q475 572 450 572 Q425 572 400 556 Z" fill="url(#lipG)"/><path d="M400 556 Q450 564 500 556" stroke="#381d20" stroke-width="2.5" fill="none"/></g>
+                  <g class="viseme" id="v-soft" opacity="0"><path d="M400 550 Q425 542 450 546 Q475 542 500 550 Q475 574 450 574 Q425 574 400 550 Z" fill="url(#lipG)"/><path d="M402 551 Q450 559 498 551" stroke="#381d20" stroke-width="2.5" fill="none"/></g>
+                  <g class="viseme" id="v-grim" opacity="0"><path d="M402 551 Q450 545 498 551 Q450 561 402 551 Z" fill="url(#lipG)"/><path d="M402 553 L498 553" stroke="#2c1518" stroke-width="3"/></g>
+                  <g class="viseme" id="v-mbp" opacity="0"><path d="M402 552 Q450 546 498 552 Q450 560 402 552 Z" fill="url(#lipG)"/><path d="M406 553 L494 553" stroke="#2c1518" stroke-width="2"/></g>
+                  <g class="viseme" id="v-ee" opacity="0"><path d="M404 548 Q450 538 496 548 Q450 570 404 548 Z" fill="#311016"/><path d="M410 549 Q450 542 490 549 L488 556 Q450 551 412 556 Z" fill="#d9d2c4"/></g>
+                  <g class="viseme" id="v-aa" opacity="0"><path d="M406 546 Q450 532 494 546 Q492 592 450 596 Q408 592 406 546 Z" fill="#311016"/><path d="M412 549 Q450 538 488 549 L486 561 Q450 552 414 561 Z" fill="#d9d2c4"/><path d="M428 584 Q450 570 472 584 Q450 600 428 584 Z" fill="#7a3b44"/></g>
+                  <g class="viseme" id="v-oh" opacity="0"><path d="M420 544 Q450 534 480 544 Q496 566 480 586 Q450 602 420 586 Q404 566 420 544 Z" fill="#311016"/><path d="M426 548 Q450 541 474 548 L472 557 Q450 552 428 557 Z" fill="#d9d2c4"/></g>
+                  <g class="viseme" id="v-oo" opacity="0"><path d="M432 548 Q450 540 468 548 Q478 566 468 580 Q450 588 432 580 Q422 566 432 548 Z" fill="#311016"/><path d="M438 551 Q450 547 462 551 L461 556 Q450 553 439 556 Z" fill="#d9d2c4"/></g>
+                  <g class="viseme" id="v-fv" opacity="0"><path d="M406 554 Q450 566 494 554 Q450 582 406 554 Z" fill="#5a3234"/><path d="M414 551 L486 551 L484 561 Q450 556 416 561 Z" fill="#d9d2c4"/></g>
+                </g>
+                <!-- hair over forehead -->
+                <path d="M296 360 C280 250 350 170 450 172 C560 170 620 250 604 360 C590 306 580 282 560 264 C566 294 548 304 532 270 C520 302 494 310 478 274 C462 308 430 314 414 278 C400 308 366 314 352 284 C340 314 318 332 296 360 Z" fill="#140f0d"/>
+                <path d="M352 246 Q400 196 478 206" stroke="#3a2822" stroke-width="8" fill="none" opacity=".55" stroke-linecap="round"/>
+                <path id="strand" d="M532 268 Q560 320 548 368" stroke="#140f0d" stroke-width="12" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- hand: index finger along the cheek, thumb beneath the chin -->
+              <g id="hand" opacity="0">
+                <path d="M548 672 L520 706 Q498 770 520 900 L684 900 Q664 806 642 736 L602 692 Z" fill="url(#sleeveG)"/>
+                <path d="M536 664 Q560 652 596 668 L606 700 Q566 716 530 696 Z" fill="#c7c0ae"/>
+                <path d="M520 668 C500 650 496 626 508 608 C516 596 528 592 540 598 L548 560 C550 546 560 542 566 550 C572 558 568 572 566 584 L562 600 C578 596 590 602 588 614 C586 624 574 628 566 632 C560 636 558 644 562 652 L574 676 Z" fill="url(#skin)"/>
+                <path d="M548 566 L556 600 M566 606 Q576 610 566 624 M508 614 Q524 608 540 614" stroke="#6f4c44" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+
+          <g class="fog fog-b" filter="url(#fogBlur)" fill="#a7b8ce" opacity=".09">
+            <ellipse cx="180" cy="980" rx="320" ry="56"/><ellipse cx="720" cy="960" rx="280" ry="48"/>
+          </g>
+          <g fill="#e8e2cd">
+            <circle class="mote" cx="200" cy="700" r="2" style="--d:11s;--dl:-3s"/><circle class="mote" cx="330" cy="520" r="1.6" style="--d:14s;--dl:-8s"/>
+            <circle class="mote" cx="590" cy="640" r="2.2" style="--d:12s;--dl:-5s"/><circle class="mote" cx="740" cy="480" r="1.5" style="--d:16s;--dl:-2s"/>
+            <circle class="mote" cx="460" cy="300" r="1.4" style="--d:13s;--dl:-9s"/><circle class="mote" cx="120" cy="380" r="1.8" style="--d:15s;--dl:-4s"/>
+            <circle class="mote" cx="820" cy="620" r="1.6" style="--d:10s;--dl:-6s"/><circle class="mote" cx="650" cy="880" r="2" style="--d:17s;--dl:-1s"/>
+          </g>
+          <rect id="grade" width="900" height="1000" fill="#33507a" opacity=".22" style="mix-blend-mode:overlay" pointer-events="none"/>
+          <rect width="900" height="1000" fill="url(#vignette)" pointer-events="none"/>
+          <rect width="900" height="1000" filter="url(#grain)" opacity=".05" style="mix-blend-mode:soft-light" pointer-events="none"/>
+        </g>
+      </svg>
+
+      <div class="hud">
+        <span class="chip">Elsinore · a hall in the castle</span>
+        <span class="chip mood" id="moodChip">melancholy</span>
+      </div>
+
+      <button id="bigPlay" class="big-play" aria-label="Begin the performance">
+        <span class="ring"></span><span class="icon">▶</span>
+        <span class="label">Begin</span>
+      </button>
+    </div>
+
+    <div class="caption-wrap">
+      <p class="direction" id="direction">The court is gone. He is alone with the question.</p>
+      <p class="caption" id="caption">To be, or not to be, that is the question:</p>
+    </div>
+
+    <div class="controls">
+      <button id="playBtn" class="primary" aria-label="Play or pause">▶ Play</button>
+      <button id="restartBtn" aria-label="Restart">↺ Restart</button>
+      <label class="voice-pick">Voice
+        <select id="voiceSelect" aria-label="Narration voice"></select>
+      </label>
+      <label class="rate">Pace <input id="rate" type="range" min="0.6" max="1.2" step="0.02" value="0.88" aria-label="Speaking pace"></label>
+      <button id="voiceToggle" class="toggle on" aria-pressed="true" title="Toggle narration">Voice</button>
+      <button id="ambToggle" class="toggle on" aria-pressed="true" title="Toggle ambient soundscape">Wind</button>
+      <span class="progress" id="progress" title="Seek"><span id="progressBar"></span></span>
+      <span class="counter" id="counter">1 / 35</span>
+    </div>
+    <p class="note" id="note">Audio uses your browser's speech synthesis — a deep English voice sounds best. Space = play/pause · R = restart · click any line to jump.</p>
+  </section>
+
+  <aside class="transcript-card">
+    <h2>The soliloquy</h2>
+    <p class="act">Hamlet, Act III · Scene I</p>
+    <div id="transcript" class="transcript"></div>
+  </aside>
+</main>
+
+<footer>Public-domain text · No recordings, no libraries — drawn, lit and spoken live in your browser.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
