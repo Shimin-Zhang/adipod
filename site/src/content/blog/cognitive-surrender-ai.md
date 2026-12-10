@@ -2,10 +2,10 @@
 title: "Cognitive Surrender: When Developers Trust AI Too Much"
 description: "Kahneman's System 1 and System 2 explain why developers accept wrong AI output. The failure is not ignorance; it is misplaced trust at the speed of thought."
 date: "2026-04-11"
-lastUpdated: "2026-05-08"
+lastUpdated: "2026-12-10"
 slug: "cognitive-surrender-ai"
-keywords: "cognitive surrender AI, AI trust developers, Kahneman System 1 AI, AI over-reliance"
-episodes: ["19", "24"]
+keywords: "cognitive surrender AI, AI trust developers, Kahneman System 1 AI, AI over-reliance, disagreeable to use AI well, never accept more than half of AI suggestions, Sean Goedecke"
+episodes: ["19", "24", "51"]
 ---
 
 [Cognitive surrender](/glossary/cognitive-surrender/) is the behavioral pattern of deferring your reasoning to AI output, accepting its conclusions as your own, and, critically, feeling more confident as a result, even when the AI is wrong. Researchers at Wharton named it; a Meta Sev-1 demonstrated it.
@@ -79,6 +79,8 @@ The practical response to cognitive surrender is not to stop using AI. The resea
 When you feel sure that an AI-generated solution is correct but cannot explain the mechanism to a colleague, that is the behavioral signature the paper describes. The confidence is real, but the understanding behind it is hollow. That gap between certainty and explanation is your clearest signal to slow down.
 
 If you have approved the last five AI suggestions without modification, ask yourself: is that because the AI is performing well, or because your System 2 has gone quiet? The absence of disagreement is not the same as the presence of verification.
+
+[Episode 51](/episodes/51-management-science-for-ai-agents-amazons-ergo-model-a-local-ai-writing-detector/) added a rule you can count. In ["You have to be disagreeable to use AI well,"](https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/) Sean Goedecke argues that using these tools takes will more than intelligence, since the model knows more than you about almost everything and you still have to overrule it. His rule: "you should never accept more than half of your AI agent's suggestions." If you're accepting more, your will is slipping. For his own writing he ignores about 90% of what the models suggest, and for code he rejects closer to half. My version on the show was kings and viziers: the adviser knows more, and the ruler still decides, because the ruler lives with the result.
 
 The developers most resistant to cognitive surrender are the ones with the deepest well of experiential intuition, so build the pattern library that System 1 needs. That well is filled by years of writing code, reviewing code, debugging code, and understanding why things break. AI can accelerate all of those activities, but it can also replace them, and replacement drains the well while acceleration fills it.
 

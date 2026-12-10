@@ -3,9 +3,9 @@ title: "Four Sub-Agent Patterns in 2026, Ranked by How Hard They Are to Trust"
 description: "Phil Schmid's four sub-agent patterns — inline, fan-out, agent pool, agent teams — ladder up in capability and, faster, in how hard they are to verify. Here's the taxonomy, where Anthropic's new dynamic-workflow tool fits, and why adversarial review is the discipline that makes fan-out worth running."
 date: "2026-06-07"
 slug: "sub-agent-patterns-2026"
-keywords: "sub-agent patterns, sub-agent patterns 2026, Phil Schmid subagent patterns, multi-agent patterns, fan-out map-reduce, agent pool, agent teams, dark factory pattern, Claude Code swarm mode, dynamic workflow tool, Claude Opus 4.8, adversarial review, Jesse Vincent, fresh eyes review, agent evaluation difficulty, verification debt, Gas Town, trading compute for human labor, parallel agents, coding agent orchestration, emergent multi-agent systems, multi-agent turf war, agent conformity, coordinated agent swarm, role-based agents, agent personas, LARPing with agents, Charles Chen, Paseo, cross-provider QA agent"
-lastUpdated: "2026-11-30"
-episodes: ["24", "25", "28", "37", "49"]
+keywords: "sub-agent patterns, sub-agent patterns 2026, Phil Schmid subagent patterns, multi-agent patterns, fan-out map-reduce, agent pool, agent teams, dark factory pattern, Claude Code swarm mode, dynamic workflow tool, Claude Opus 4.8, adversarial review, Jesse Vincent, fresh eyes review, agent evaluation difficulty, verification debt, Gas Town, trading compute for human labor, parallel agents, coding agent orchestration, emergent multi-agent systems, multi-agent turf war, agent conformity, coordinated agent swarm, role-based agents, agent personas, LARPing with agents, Charles Chen, Paseo, cross-provider QA agent, agent management science, The New Science of Managing Agents, Agent Sciences Research Initiative, agent groupthink, explore apart prove together, ArXivMath GPT-6.1 Sol"
+lastUpdated: "2026-12-10"
+episodes: ["24", "25", "28", "37", "49", "51"]
 ---
 
 The hard part of running four agents at once was never spawning the four agents. It was knowing whether the thing they handed back was any good.
@@ -77,6 +77,12 @@ Pattern 2's quiet tax — two of your five agents making the same wrong assumpti
 Chen's claims are specific. The setup is generally not faster. It is more autonomous, with less quality drop-off. And it uses fewer tokens, not more, which he puts down to a clear hierarchy of roles, defined gates, and a lead whose instructions are detailed enough that cheaper models can do the implementing. That last claim cuts against this post's section on the bill, so the evidence matters, and Chen is upfront that there isn't any: no numbers and no benchmarks, only "trust me, bro." Shimin flagged the same gap on air. I'd file it as a practitioner report, not a result.
 
 The part that needs no benchmark is how Dan uses the same tool. He runs mostly single-threaded and skips the team, but he keeps a QA profile on a different provider than his dev profile, so the model checking the work isn't the one that wrote it. That is the [conformity](/blog/model-councils-multiple-llms/) mitigation from the section above, done with one extra agent in place of a swarm.
+
+## Management science for agent teams
+
+[Episode 51](/episodes/51-management-science-for-ai-agents-amazons-ergo-model-a-local-ai-writing-detector/) brought numbers for the choice between fan-out and teams. In ["The New Science of Managing Agents,"](https://agent-sciences.org/blog/ams/) the Agent Sciences Research Initiative borrows from human management science and builds a prover that uses both shapes in sequence. Agents explore apart, teams of four prove or disprove each candidate together, a separate judge checks every proof, and a rejected proof sends the system back to an earlier state. On the 23 hardest problems in two months of ArXivMath, with GPT-6.1 Sol, independent agents solved 35%, the coupled prover alone 57% and the full system 78%.
+
+The side experiments map onto this post. Conformity gets another measurement: among eight Qwen3.5-9B agents, pairs that landed on the same wrong answer went from 11% working independently to 33% when they read a peer's work every turn. Pairs agreeing on the right answer rose too, from 28% to 44%, so reading each other helps and hurts at once. And there is no best org chart. On 18 programming tasks, one team of ten beat two teams of five on 14 and lost on four. The authors' advice is to start from the task and pick the structure after. Shimin's caution is that exploring apart is harder than it sounds. When he built [Inhabited Design](https://wolfpeachlabs.com/inhabited-design/) ([Episode 29](/episodes/29-fable-5-mythos-5-launch-meta-ai-hack-llms-as-black-boxes-future-of-agents/)), parallel agents handed one prompt still converged on the same designs, and an independent judge was what helped.
 
 ## What to actually do
 
