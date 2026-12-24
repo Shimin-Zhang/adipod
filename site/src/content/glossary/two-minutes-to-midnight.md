@@ -2,7 +2,7 @@
 term: "Two Minutes to Midnight"
 definition: "A recurring ADI Pod segment where the hosts assess how close the AI industry is to an economic reckoning, using a Doomsday Clock metaphor to track investment sustainability, market signals, and bubble indicators."
 slug: "two-minutes-to-midnight"
-episodes: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "36", "38", "39", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51"]
+episodes: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "36", "38", "39", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52"]
 aliases: ["2MTM", "doomsday clock segment", "AI bubble clock", "bubble watch"]
 ---
 
@@ -69,6 +69,8 @@ By [Episode 22](/episodes/22-is-claude-opus-4-7-mythos-distilled-running-qwen-3-
 [Episode 50](/episodes/50-anthropic-delays-its-next-model-fine-tuning-qwen-on-one-gpu-models-as-dependencies/) **held the clock at 2:45**. [Mark Zandi's math](https://x.com/Markzandi/status/2127209781920190890) has AI needing nearly $780 billion in revenue by 2030 against the $660 billion he expects, a [London Business School and Cambridge index](https://www.london.edu/think/ai-bubble-about-to-burst) built from 170 years of The Economist put the odds of an AI bubble at up to 97%, and Anthropic's stock closed above $100 for the first time. Shimin's summary: "I don't understand the market."
 
 [Episode 51](/episodes/51-management-science-for-ai-agents-amazons-ergo-model-a-local-ai-writing-detector/) **moved the clock to 2:30**. Former SEC chair [Gary Gensler](https://finance.yahoo.com/markets/stocks/articles/gary-gensler-calls-nvidia-accounting-161047583.html) called NVIDIA's internal-control weaknesses "a big deal," and the [Wall Street Journal](https://archive.ph/VyJrr) reported OpenAI ending November at $50 billion annualized, nearly 20% under its internal outlook. Shimin's call was 15 seconds forward, "but nothing too drastic."
+
+[Episode 52](/episodes/52-gpt-6-3-astra-vs-opus-5-6-why-ai-skips-problem-finding-pre-training-misalignment/) **held the clock at 2:30**. [TechCrunch's most important indicator](https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/) hasn't turned red: an Nvidia B200 rents for $8.92 an hour on Ornn's index, up from $6.38 three months earlier. Against that, [Chris Maddox](https://maddo.xxx/thoughts/arr-stands-for-fraud.html) pointed out that OpenAI's $3 billion ad run rate is one day of Cyber Monday sales, annualized. Dan called it "a wash," and Shimin agreed: "I don't think there's a ton of development one way or another."
 
 ## Related concepts
 
