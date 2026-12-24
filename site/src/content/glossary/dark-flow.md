@@ -8,7 +8,7 @@ aliases: ["dark flow state", "vibe coding flow"]
 
 ## Context
 
-The term "dark flow" was introduced in Jeremy Howard's Fast.ai essay ["Breaking the Spell of Vibe Coding"](https://www.fast.ai/posts/2026-01-28-dark-flow/) and discussed on [Episode 12](/episodes/12-the-openclaw-saga-how-ai-affects-programming-skills-and-how-vibe-coding-is-addictive-like-gambling) of the ADI Pod. It borrows from gambling psychology: just as slot machines produce "losses disguised as wins" -- small payouts that feel rewarding but leave you net negative -- vibe coding can produce code that compiles and appears to work while steadily accumulating problems the developer cannot see or understand.
+The term "dark flow" was introduced in Rachel Thomas's fast.ai essay ["Breaking the Spell of Vibe Coding"](https://www.fast.ai/posts/2026-01-28-dark-flow/) and discussed on [Episode 12](/episodes/12-the-openclaw-saga-how-ai-affects-programming-skills-and-how-vibe-coding-is-addictive-like-gambling) of the ADI Pod. It borrows from gambling psychology: just as slot machines produce "losses disguised as wins" -- small payouts that feel rewarding but leave you net negative -- vibe coding can produce code that compiles and appears to work while steadily accumulating problems the developer cannot see or understand.
 
 Where Csikszentmihalyi's "flow state" describes deep engagement with a task you genuinely comprehend, dark flow is its shadow. The developer feels engaged and productive, but the engagement is with the act of prompting and accepting AI output, not with the underlying logic of the software.
 

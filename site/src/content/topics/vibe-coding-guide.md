@@ -3,7 +3,7 @@ title: "Vibe Coding: What Works, What Doesn't, and When to Stop"
 description: "A practitioner's guide to vibe coding — the psychology of dark flow, the economics of cognitive debt, and the frameworks that separate productive AI-assisted coding from expensive gambling."
 slug: "vibe-coding-guide"
 keywords: "vibe coding guide, vibe coding pros cons, dark flow coding, cognitive debt AI, vibe coding risks, AI coding best practices, control the ideas not the code, Antirez, should I read AI generated code, AI PR review survey, vertical slices, steel threads, software factory, brain sandwich, same-model code review, vibe coding hardware projects"
-lastUpdated: "2026-11-19"
+lastUpdated: "2026-12-24"
 ogImage: "/og/vibe-coding-guide"
 ---
 
@@ -23,7 +23,7 @@ That definition sounds benign. The problem isn't in the definition. It's in what
 
 [Dark flow](/glossary/dark-flow/) is the central psychological hazard of vibe coding, and understanding it is the key to understanding everything else that goes wrong.
 
-The concept comes from Jeremy Howard's Fast.ai essay ["Breaking the Spell of Vibe Coding,"](https://www.fast.ai/posts/2026-01-28-dark-flow/) and it borrows from gambling psychology. Slot machines produce small payouts that feel rewarding but leave the player net negative — researchers call these "losses disguised as wins." Dark flow is the coding equivalent: each AI-generated change produces a visible result (a new feature, a passing test, a working UI), creating a compelling sense of productivity. But the developer's mental model of the codebase isn't keeping pace with the code itself.
+The concept comes from Rachel Thomas's fast.ai essay ["Breaking the Spell of Vibe Coding,"](https://www.fast.ai/posts/2026-01-28-dark-flow/) and it borrows from gambling psychology. Slot machines produce small payouts that feel rewarding but leave the player net negative — researchers call these "losses disguised as wins." Dark flow is the coding equivalent: each AI-generated change produces a visible result (a new feature, a passing test, a working UI), creating a compelling sense of productivity. But the developer's mental model of the codebase isn't keeping pace with the code itself.
 
 The critical distinction: this is not the same as [Csikszentmihalyi's flow state](https://en.wikipedia.org/wiki/Flow_(psychology)). Flow requires deep engagement with a task you genuinely comprehend. Dark flow is its shadow — you feel engaged and productive, but the engagement is with the act of prompting and accepting, not with the underlying logic of the software. The neurotransmitter feedback is real. The understanding is not.
 
