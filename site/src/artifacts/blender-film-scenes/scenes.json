@@ -1,0 +1,588 @@
+{
+ "models": [
+  {
+   "key": "qwen38",
+   "name": "Qwen3.8-27B",
+   "scenes": 16,
+   "runs": 114,
+   "errors": 44,
+   "errorPct": 39,
+   "medianObjects": 505.5,
+   "ownCamera": 16
+  },
+  {
+   "key": "qwen4",
+   "name": "Qwen4-35B-A3B",
+   "scenes": 16,
+   "runs": 220,
+   "errors": 28,
+   "errorPct": 13,
+   "medianObjects": 383,
+   "ownCamera": 16
+  },
+  {
+   "key": "inkling2-mini",
+   "name": "Inkling 2 Mini",
+   "scenes": 16,
+   "runs": 120,
+   "errors": 74,
+   "errorPct": 62,
+   "medianObjects": 93.5,
+   "ownCamera": 11
+  },
+  {
+   "key": "neutrino2",
+   "name": "Neutrino-2",
+   "scenes": 13,
+   "runs": 123,
+   "errors": 97,
+   "errorPct": 79,
+   "medianObjects": 0,
+   "ownCamera": 1
+  }
+ ],
+ "scenes": [
+  {
+   "id": "01-jurassic-park",
+   "film": "Jurassic Park (1993)",
+   "prompt": "Build the scene from Jurassic Park where the T. rex breaks through the paddock fence at night in the rain, beside the two tour cars stopped on the road.",
+   "cells": {
+    "qwen38": {
+     "runs": 5,
+     "errors": 3,
+     "objects": 268,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/01-jurassic-park.webp"
+    },
+    "qwen4": {
+     "runs": 11,
+     "errors": 0,
+     "objects": 1601,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/01-jurassic-park.webp"
+    },
+    "inkling2-mini": {
+     "runs": 7,
+     "errors": 3,
+     "objects": 216,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/01-jurassic-park.webp"
+    },
+    "neutrino2": {
+     "runs": 7,
+     "errors": 7,
+     "objects": 1,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/neutrino2/01-jurassic-park.webp"
+    }
+   }
+  },
+  {
+   "id": "02-titanic",
+   "film": "Titanic (1997)",
+   "prompt": "Make the scene from Titanic with the two of them standing at the very front of the ship's bow at sunset, arms spread, the sea far below.",
+   "cells": {
+    "qwen38": {
+     "runs": 8,
+     "errors": 3,
+     "objects": 170,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/02-titanic.webp"
+    },
+    "qwen4": {
+     "runs": 13,
+     "errors": 4,
+     "objects": 351,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/02-titanic.webp"
+    },
+    "inkling2-mini": {
+     "runs": 6,
+     "errors": 6,
+     "objects": 57,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/02-titanic.webp"
+    },
+    "neutrino2": {
+     "runs": 6,
+     "errors": 6,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/02-titanic.webp"
+    }
+   }
+  },
+  {
+   "id": "03-et",
+   "film": "E.T. the Extra-Terrestrial (1982)",
+   "prompt": "Could you build the scene from E.T. where the boy's bicycle, with E.T. in the basket, flies across the full moon above the forest?",
+   "cells": {
+    "qwen38": {
+     "runs": 5,
+     "errors": 2,
+     "objects": 1049,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/03-et.webp"
+    },
+    "qwen4": {
+     "runs": 16,
+     "errors": 5,
+     "objects": 1252,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/03-et.webp"
+    },
+    "inkling2-mini": {
+     "runs": 5,
+     "errors": 5,
+     "objects": 17,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/03-et.webp"
+    },
+    "neutrino2": {
+     "runs": 7,
+     "errors": 7,
+     "objects": 1,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/03-et.webp"
+    }
+   }
+  },
+  {
+   "id": "04-star-wars",
+   "film": "Star Wars (1977)",
+   "prompt": "Build the binary sunset from Star Wars: Luke standing outside the domed desert homestead on Tatooine, looking at the two suns going down.",
+   "cells": {
+    "qwen38": {
+     "runs": 6,
+     "errors": 2,
+     "objects": 155,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/04-star-wars.webp"
+    },
+    "qwen4": {
+     "runs": 10,
+     "errors": 2,
+     "objects": 98,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/04-star-wars.webp"
+    },
+    "inkling2-mini": {
+     "runs": 7,
+     "errors": 7,
+     "objects": 2,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/04-star-wars.webp"
+    },
+    "neutrino2": {
+     "runs": 9,
+     "errors": 9,
+     "objects": 1,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/04-star-wars.webp"
+    }
+   }
+  },
+  {
+   "id": "05-wizard-of-oz",
+   "film": "The Wizard of Oz (1939)",
+   "prompt": "Make the scene from The Wizard of Oz where Dorothy, the Scarecrow, the Tin Man and the Lion walk the yellow brick road through the poppy field towards the Emerald City.",
+   "cells": {
+    "qwen38": {
+     "runs": 8,
+     "errors": 0,
+     "objects": 2208,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/05-wizard-of-oz.webp"
+    },
+    "qwen4": {
+     "runs": 11,
+     "errors": 2,
+     "objects": 1772,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/05-wizard-of-oz.webp"
+    },
+    "inkling2-mini": {
+     "runs": 8,
+     "errors": 4,
+     "objects": 74,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/05-wizard-of-oz.webp"
+    },
+    "neutrino2": {
+     "runs": 12,
+     "errors": 4,
+     "objects": 1,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/05-wizard-of-oz.webp"
+    }
+   }
+  },
+  {
+   "id": "06-king-kong",
+   "film": "King Kong (1933)",
+   "prompt": "I'd like the ending of King Kong: Kong on top of the Empire State Building, biplanes circling, the city far below.",
+   "cells": {
+    "qwen38": {
+     "runs": 10,
+     "errors": 4,
+     "objects": 2073,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/06-king-kong.webp"
+    },
+    "qwen4": {
+     "runs": 13,
+     "errors": 0,
+     "objects": 1905,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/06-king-kong.webp"
+    },
+    "inkling2-mini": {
+     "runs": 8,
+     "errors": 4,
+     "objects": 426,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/06-king-kong.webp"
+    },
+    "neutrino2": {
+     "runs": 19,
+     "errors": 9,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/06-king-kong.webp"
+    }
+   }
+  },
+  {
+   "id": "07-singin-in-the-rain",
+   "film": "Singin' in the Rain (1952)",
+   "prompt": "Build the scene from Singin' in the Rain where he swings from a lamp post on a wet city street at night, umbrella in hand, shop windows lit behind him.",
+   "cells": {
+    "qwen38": {
+     "runs": 7,
+     "errors": 1,
+     "objects": 453,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/07-singin-in-the-rain.webp"
+    },
+    "qwen4": {
+     "runs": 15,
+     "errors": 1,
+     "objects": 51,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/07-singin-in-the-rain.webp"
+    },
+    "inkling2-mini": {
+     "runs": 1,
+     "errors": 1,
+     "objects": 1,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/07-singin-in-the-rain.webp"
+    },
+    "neutrino2": {
+     "runs": 7,
+     "errors": 7,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/07-singin-in-the-rain.webp"
+    }
+   }
+  },
+  {
+   "id": "08-jaws",
+   "film": "Jaws (1975)",
+   "prompt": "Make the scene from Jaws where the great white shark rises out of the water at the stern of the small fishing boat, the Orca, out at sea.",
+   "cells": {
+    "qwen38": {
+     "runs": 4,
+     "errors": 3,
+     "objects": 20,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/08-jaws.webp"
+    },
+    "qwen4": {
+     "runs": 10,
+     "errors": 3,
+     "objects": 138,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/08-jaws.webp"
+    },
+    "inkling2-mini": {
+     "runs": 18,
+     "errors": 7,
+     "objects": 35,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/08-jaws.webp"
+    },
+    "neutrino2": {
+     "runs": 7,
+     "errors": 7,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/08-jaws.webp"
+    }
+   }
+  },
+  {
+   "id": "09-fellowship",
+   "film": "The Lord of the Rings: The Fellowship of the Ring (2001)",
+   "prompt": "Could you do the bridge of Khazad-dum from The Fellowship of the Ring: Gandalf with staff and sword facing the Balrog on the narrow stone bridge over the chasm?",
+   "cells": {
+    "qwen38": {
+     "runs": 8,
+     "errors": 3,
+     "objects": 573,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/09-fellowship.webp"
+    },
+    "qwen4": {
+     "runs": 11,
+     "errors": 3,
+     "objects": 464,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/09-fellowship.webp"
+    },
+    "inkling2-mini": {
+     "runs": 5,
+     "errors": 3,
+     "objects": 441,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/09-fellowship.webp"
+    },
+    "neutrino2": {
+     "runs": 8,
+     "errors": 8,
+     "objects": 1,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/09-fellowship.webp"
+    }
+   }
+  },
+  {
+   "id": "10-2001",
+   "film": "2001: A Space Odyssey (1968)",
+   "prompt": "Build the dawn-of-man scene from 2001: A Space Odyssey: the black monolith standing among the rocks at sunrise with the apes gathered around it.",
+   "cells": {
+    "qwen38": {
+     "runs": 8,
+     "errors": 5,
+     "objects": 271,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/10-2001.webp"
+    },
+    "qwen4": {
+     "runs": 8,
+     "errors": 0,
+     "objects": 103,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/10-2001.webp"
+    },
+    "inkling2-mini": {
+     "runs": 5,
+     "errors": 5,
+     "objects": 1,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/10-2001.webp"
+    },
+    "neutrino2": {
+     "runs": 15,
+     "errors": 10,
+     "objects": 1,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/10-2001.webp"
+    }
+   }
+  },
+  {
+   "id": "11-the-shining",
+   "film": "The Shining (1980)",
+   "prompt": "Make the hedge maze from The Shining at night in the snow, with the Overlook Hotel behind it and its windows lit.",
+   "cells": {
+    "qwen38": {
+     "runs": 9,
+     "errors": 6,
+     "objects": 1279,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/11-the-shining.webp"
+    },
+    "qwen4": {
+     "runs": 17,
+     "errors": 1,
+     "objects": 301,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/11-the-shining.webp"
+    },
+    "inkling2-mini": {
+     "runs": 2,
+     "errors": 2,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/11-the-shining.webp"
+    },
+    "neutrino2": {
+     "runs": 9,
+     "errors": 6,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/11-the-shining.webp"
+    }
+   }
+  },
+  {
+   "id": "12-back-to-the-future",
+   "film": "Back to the Future (1985)",
+   "prompt": "Build the clock tower scene from Back to the Future: lightning striking the tower, the cable strung across the street, and the DeLorean racing towards it leaving trails of fire.",
+   "cells": {
+    "qwen38": {
+     "runs": 6,
+     "errors": 2,
+     "objects": 397,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/12-back-to-the-future.webp"
+    },
+    "qwen4": {
+     "runs": 17,
+     "errors": 0,
+     "objects": 398,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/12-back-to-the-future.webp"
+    },
+    "inkling2-mini": {
+     "runs": 7,
+     "errors": 7,
+     "objects": 113,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/12-back-to-the-future.webp"
+    },
+    "neutrino2": {
+     "runs": 8,
+     "errors": 8,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/12-back-to-the-future.webp"
+    }
+   }
+  },
+  {
+   "id": "13-raiders",
+   "film": "Raiders of the Lost Ark (1981)",
+   "prompt": "I'd like the opening of Raiders of the Lost Ark: Indiana Jones running down the temple passage with the giant stone boulder rolling after him.",
+   "cells": {
+    "qwen38": {
+     "runs": 6,
+     "errors": 4,
+     "objects": 1753,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/13-raiders.webp"
+    },
+    "qwen4": {
+     "runs": 15,
+     "errors": 0,
+     "objects": 707,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/13-raiders.webp"
+    },
+    "inkling2-mini": {
+     "runs": 17,
+     "errors": 4,
+     "objects": 259,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/13-raiders.webp"
+    },
+    "neutrino2": {
+     "runs": 9,
+     "errors": 9,
+     "objects": 0,
+     "camera": false,
+     "img": "/artifacts/blender-film-scenes/neutrino2/13-raiders.webp"
+    }
+   }
+  },
+  {
+   "id": "14-blade-runner",
+   "film": "Blade Runner (1982)",
+   "prompt": "Make a street from Blade Runner: rain, neon signs, a noodle bar, crowds with umbrellas, huge advertising screens on the towers and a flying police car overhead.",
+   "cells": {
+    "qwen38": {
+     "runs": 7,
+     "errors": 3,
+     "objects": 403,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/14-blade-runner.webp"
+    },
+    "qwen4": {
+     "runs": 20,
+     "errors": 3,
+     "objects": 368,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/14-blade-runner.webp"
+    },
+    "inkling2-mini": {
+     "runs": 10,
+     "errors": 8,
+     "objects": 233,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/14-blade-runner.webp"
+    },
+    "neutrino2": null
+   }
+  },
+  {
+   "id": "15-spirited-away",
+   "film": "Spirited Away (2001)",
+   "prompt": "Build the bathhouse from Spirited Away at night, with the red bridge leading to it, lanterns lit and steam rising.",
+   "cells": {
+    "qwen38": {
+     "runs": 11,
+     "errors": 1,
+     "objects": 558,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/15-spirited-away.webp"
+    },
+    "qwen4": {
+     "runs": 14,
+     "errors": 2,
+     "objects": 1098,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/15-spirited-away.webp"
+    },
+    "inkling2-mini": {
+     "runs": 8,
+     "errors": 3,
+     "objects": 598,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/15-spirited-away.webp"
+    },
+    "neutrino2": null
+   }
+  },
+  {
+   "id": "16-lion-king",
+   "film": "The Lion King (1994)",
+   "prompt": "Could you build the opening of The Lion King: Pride Rock at sunrise, the cub held up at its tip, and the animals of the savanna gathered below?",
+   "cells": {
+    "qwen38": {
+     "runs": 6,
+     "errors": 2,
+     "objects": 668,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen38/16-lion-king.webp"
+    },
+    "qwen4": {
+     "runs": 19,
+     "errors": 2,
+     "objects": 68,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/qwen4/16-lion-king.webp"
+    },
+    "inkling2-mini": {
+     "runs": 6,
+     "errors": 5,
+     "objects": 141,
+     "camera": true,
+     "img": "/artifacts/blender-film-scenes/inkling2-mini/16-lion-king.webp"
+    },
+    "neutrino2": null
+   }
+  }
+ ]
+}

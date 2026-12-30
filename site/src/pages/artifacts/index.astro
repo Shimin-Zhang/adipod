@@ -49,6 +49,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </p>
       <p class="fine">Press play to start. The voice is your browser's built-in speech synthesis, so Hamlet sounds like your operating system.</p>
     </article>
+
+    <article class="artifact">
+      <h2>Film Scenes in Blender: Four Local Models</h2>
+      <p class="kicker">Sixteen famous film scenes, built by models that fit on one graphics card.</p>
+      <p>Each model gets one sentence, such as the T. rex breaking through the fence in Jurassic Park, and writes Blender Python until its context is full. After every run it gets the errors and a render back. We showed the first round on <a href="/49">episode 49</a> with Qwen3.8-27B and Inkling 2 Mini. On December 29 we added Qwen4-35B-A3B and Neutrino-2, Fermion Research's 4.8 GB compression of Inkling 2 Mini.</p>
+      <p>Qwen4 errored on 13% of its runs and put a camera on every scene. Neutrino-2 errored on 79% and never got past a single object, though it also had to work without seeing its renders.</p>
+      <p class="actions">
+        <a class="play" href="/artifacts/blender-film-scenes/">See all 16 scenes</a>
+      </p>
+      <p class="fine">Run on one RTX 4090. One attempt per scene, so any single frame is an anecdote.</p>
+    </article>
   </section>
 </BaseLayout>
 

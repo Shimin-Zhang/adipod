@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// Written by scripts/export_blender_film_scenes.py from the benchmark's session files. Do not edit by hand.
+import data from '../../artifacts/blender-film-scenes/scenes.json';
+
+const { models, scenes } = data;
+const n = (x: number) => x.toLocaleString('en-US');
+const count = (x: number, one: string, many: string) => `${n(x)} ${x === 1 ? one : many}`;
+
+// What is not in the session files: how each model was run.
+const setup: Record<string, { thinking: string; pictures: string }> = {
+  qwen38: { thinking: 'off', pictures: 'yes' },
+  qwen4: { thinking: 'off', pictures: 'yes' },
+  'inkling2-mini': { thinking: 'on', pictures: 'yes' },
+  neutrino2: { thinking: 'on', pictures: 'no' },
+};
+---
+
+<BaseLayout
+  title="Film Scenes in Blender: Four Local Models"
+  description="Sixteen famous film scenes built in Blender by Qwen3.8-27B, Qwen4-35B-A3B, Inkling 2 Mini and Neutrino-2 on one RTX 4090. Every final render side by side, with the error counts."
+>
+  <section class="bench">
+    <div class="prose">
+      <p class="crumb"><a href="/artifacts/">Artifacts</a></p>
+      <h1>Film Scenes in Blender: Four Local Models</h1>
+      <p class="lede">Sixteen famous film scenes, four models that fit on one graphics card, and every final render side by side.</p>
+
+      <p>Each model gets one sentence describing a film scene, such as the T. rex breaking through the paddock fence in Jurassic Park, and has to build it in Blender by writing Python. After each script runs, the model gets back any error and a render of what it made. It keeps going until its context is full. Each scene gets one attempt, and what you see below is wherever that session stopped.</p>
+      <p>We showed the first round on <a href="/49">episode 49</a>, with Qwen3.8-27B against Thinking Machines' <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Inkling 2 Mini</a>. On December 29, 2026 we added two more: Qwen4-35B-A3B, and <a href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank" rel="noopener">Neutrino-2</a>, Fermion Research's 4.8 GB compression of Inkling 2 Mini.</p>
+
+      <h2>How we ran it</h2>
+      <ul class="method">
+        <li><strong>Scenes:</strong> the set has 20. We stopped the December runs early, so this page shows the first 16, and Neutrino-2 has only the first 13.</li>
+        <li><strong>Loop:</strong> about 250 lines of Python, with no agent framework and no tool calling. The model replies with one code block. It runs in headless Blender 5.2 inside a sandbox with no network and a 240-second limit. The model gets back the error or "ran", anything it printed, the object and light counts, a 768-pixel render and how much room it has left.</li>
+        <li><strong>Budget:</strong> a 32,768-token context per scene. The session ends when it is full.</li>
+        <li><strong>Hardware:</strong> one RTX 4090 with 24 GB.</li>
+        <li><strong>Qwen3.8-27B</strong> (November 14): UD-Q4_K_XL GGUF on llama.cpp, thinking off, temperature 0.7.</li>
+        <li><strong>Qwen4-35B-A3B</strong> (December 29): UD-Q4_K_XL GGUF on llama.cpp, thinking off, temperature 0.7.</li>
+        <li><strong>Inkling 2 Mini</strong> (November 20): IQ4_NL GGUF on llama.cpp, thinking on at high effort with up to 8,192 thinking tokens a reply, which do not count against the context. Temperature 1.0.</li>
+        <li><strong>Neutrino-2</strong> (December 29): Fermion's own runtime, version 0.3.46, with the same thinking settings. Temperature 0.6. Its server takes text only, so it never saw a render. It got the error text and the object counts and nothing else.</li>
+      </ul>
+      <p class="caution">Read the Neutrino-2 column with that in mind. It worked blind and on a different runtime, so this is not a clean measurement of what the compression cost.</p>
+
+      <h2>The numbers</h2>
+      <p>A run is one script the model wrote and Blender executed.</p>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            {models.map((m) => <th>{m.name}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Scenes run</th>
+            {models.map((m) => <td>{m.scenes}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Runs</th>
+            {models.map((m) => <td>{n(m.runs)}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Runs that ended in an error</th>
+            {models.map((m) => <td>{n(m.errors)} ({m.errorPct}%)</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Median objects in the final scene</th>
+            {models.map((m) => <td>{n(m.medianObjects)}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Scenes where the model set up a camera</th>
+            {models.map((m) => <td>{m.ownCamera} of {m.scenes}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Thinking</th>
+            {models.map((m) => <td>{setup[m.key].thinking}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Saw its renders</th>
+            {models.map((m) => <td>{setup[m.key].pictures}</td>)}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>What we saw</h2>
+      <p><strong>Qwen4-35B-A3B is the steady one.</strong> It errored on 13% of its runs and set up a camera in every scene. It also got about twice as many runs out of the same context as Qwen3.8, because it writes shorter scripts. Its E.T. has a recognizable bicycle with a passenger in the basket. Its misses are camera problems: Titanic ends up pointed at an orange slab, and in the Fellowship scene a dark pillar blocks most of the frame.</p>
+      <p><strong>Qwen3.8-27B builds the most and frames the least.</strong> It has the highest object count, a median of 505.5 per scene. But Jurassic Park, King Kong, the Fellowship and Spirited Away each have hundreds of objects and a final frame that shows almost none of them.</p>
+      <p><strong>Inkling 2 Mini is all or nothing.</strong> We think its Jurassic Park, Jaws, Raiders and Spirited Away are the best-composed frames on the page. Five other scenes ended as a single sphere, a cube or an empty frame, and 62% of its runs ended in an error.</p>
+      <p><strong>Neutrino-2 did not build a scene.</strong> Of its 13 final frames, 11 are empty grey, one is black and one is a single cube. It kept calling Blender functions that do not exist. We checked every <code>bpy.ops</code> call in its scripts against Blender 5.2: 27 of 320 are real. For Inkling 2 Mini on the same 13 scenes it is 647 of 678.</p>
+      <p>That is not the whole story on the compression. Fermion's post reports that Neutrino-2 keeps 98.8% of Inkling 2 Mini's scores on average across their benchmarks, and here it had no pictures to work from. On this task, with these settings, it could not write Blender code that runs.</p>
+      <p class="fine">One attempt per scene means any single frame is an anecdote. The error rates and camera counts are the steadier numbers. Episode 49 also showed a fine-tuned Qwen3.8-27B, which is left out here to keep this to stock models.</p>
+
+      <h2>The scenes</h2>
+      <p>The line under each title is the whole prompt. Select a picture to see it at full size.</p>
+    </div>
+
+    {
+      scenes.map((s, i) => (
+        <section class="scene" id={s.id}>
+          <h3>
+            {i + 1}. {s.film}
+          </h3>
+          <blockquote class="prompt">{s.prompt}</blockquote>
+          <div class="grid">
+            {models.map((m) => {
+              const c = s.cells[m.key as keyof typeof s.cells];
+              const caption = c
+                ? `${count(c.runs, 'run', 'runs')}, ${n(c.errors)} with an error. ${count(c.objects, 'object', 'objects')}${c.camera ? '.' : ', no camera of its own.'}`
+                : 'Stopped before this scene.';
+              return (
+                <figure>
+                  {c && c.img ? (
+                    <a href={c.img}>
+                      <img src={c.img} alt={`${m.name}'s final render for ${s.film}`} width="768" height="768" loading="lazy" decoding="async" />
+                    </a>
+                  ) : (
+                    <div class="none">{c ? 'No picture' : 'Not run'}</div>
+                  )}
+                  <figcaption>
+                    <strong>{m.name}</strong>
+                    <span>{caption}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+
+    <p class="crumb end"><a href="/artifacts/">Back to Artifacts</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .bench {
+    padding: 2rem 0;
+  }
+  .prose {
+    max-width: 760px;
+  }
+  .crumb {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .crumb.end {
+    margin-top: 2.5rem;
+  }
+  .bench h1 {
+    margin-top: 0.75rem;
+  }
+  .lede {
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+  }
+  .method {
+    color: var(--color-text-secondary);
+  }
+  .method li {
+    margin-bottom: 0.35rem;
+  }
+  .caution {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1rem;
+  }
+  .fine {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+  .scroll {
+    max-width: 900px;
+    overflow-x: auto;
+  }
+  .scroll table {
+    min-width: 640px;
+    font-size: 0.95rem;
+  }
+  .scroll tbody th {
+    background: none;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+  }
+  .scene {
+    margin-top: 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .scene h3 {
+    margin-top: 0;
+  }
+  .prompt {
+    max-width: 760px;
+    border-left-color: var(--color-accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .grid figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .grid a {
+    display: block;
+  }
+  .grid img,
+  .none {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+  }
+  .none {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-subtle);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+  figcaption strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
